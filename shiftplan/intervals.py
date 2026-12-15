@@ -30,7 +30,7 @@ def merge(intervals: list[Interval]) -> list[Interval]:
     """
     merged: list[Interval] = []
     for interval in sorted(intervals):
-        if merged and interval.start < merged[-1].end:
+        if merged and interval.start <= merged[-1].end:
             last = merged.pop()
             merged.append(Interval(last.start, max(last.end, interval.end)))
         else:
