@@ -13,6 +13,7 @@ def test_merge_combines_overlapping_intervals():
     shifts = [Interval(600, 720), Interval(540, 630), Interval(900, 960)]
     assert merge(shifts) == [Interval(540, 720), Interval(900, 960)]
     assert merge([]) == []
+    assert merge([Interval(540, 600), Interval(600, 660)]) == [Interval(540, 660)]
 
 
 def test_subtract_returns_the_free_time():
