@@ -6,7 +6,7 @@ import re
 
 MINUTES = {"m": 1, "h": 60, "d": 24 * 60, "w": 7 * 24 * 60}
 
-_PART = re.compile(r"(\d+)\s*([mhdw])")
+_PART = re.compile(r"(\d+(?:\.\d+)?)\s*([mhdw])")
 _WHOLE = re.compile(r"(?:\s*\d+(?:\.\d+)?\s*[mhdw])+\s*")
 
 
@@ -21,8 +21,8 @@ def parse_duration(text: str) -> int:
         raise ValueError(f"not a duration: {text!r}")
     total = 0
     for amount, unit in _PART.findall(cleaned):
-        total += int(amount) * MINUTES[unit]
-    return total
+        total += float(amount) * MINUTES[unit]
+    return int(total + 0.5)
 
 
 def format_duration(minutes: int) -> str:
