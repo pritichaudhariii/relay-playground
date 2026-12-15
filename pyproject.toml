@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shiftplan"
+version = "0.3.0"
+description = "Small utilities for shift scheduling: durations, time intervals, weekly recurrence."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["shiftplan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
