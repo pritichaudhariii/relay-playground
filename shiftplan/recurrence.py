@@ -24,7 +24,7 @@ def next_occurrence(rule: WeeklyRule, after: datetime) -> datetime:
         day: date = after.date() + timedelta(days=offset)
         if day.weekday() in rule.weekdays:
             candidate = datetime.combine(day, rule.at)
-            if candidate >= after:
+            if candidate > after:
                 return candidate
     raise AssertionError("a weekly rule always has an occurrence within eight days")
 
